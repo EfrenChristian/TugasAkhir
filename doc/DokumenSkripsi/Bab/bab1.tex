@@ -5,10 +5,10 @@
 \section{Latar Belakang}
 \label{sec:label}
 
-Meningkatnya mobilitas masyarakat antarkota memicu tingginya kebutuhan akan moda transportasi umum yang efisien, terintegrasi, dan mudah diakses. Dalam perencanaan perjalanan antarkota, contohnya rute Bandung ke Jakarta, sering dihadapkan dengan banyaknya pilihan transportasi, mulai dari kereta cepat ({\it Whoosh}), kereta api, bus antarkota, travel ({\it shuttle}), hingga kendaraan pribadi baik via jalan tol maupun jalan biasa. Setiap moda transportasi tersebut memiliki berbagai variabel yang berbeda, dilihat berdasarkan waktu tempuh perjalanan, jadwal keberangkatan, titik penjemputan, hingga harga tiket. Informasi yang rumit ini membuat pengguna harus membuka berbagai aplikasi terpisah hanya untuk membandingkan satu rute perjalanan yang menyebabkan proses memilih moda transportasi memakan waktu.
+Meningkatnya mobilitas masyarakat antarkota memicu tingginya kebutuhan akan moda transportasi umum yang efisien, terintegrasi, dan mudah diakses. Dalam perencanaan perjalanan antarkota, contohnya rute Bandung ke Jakarta, sering dihadapkan dengan banyaknya pilihan transportasi, mulai dari kereta cepat ({\it Whoosh}), kereta api, bus antarkota, travel ({\it shuttle}), hingga kendaraan pribadi baik via jalan tol maupun jalan biasa. Meningkatnya mobilitas masyarakat antarkota tercermin dari jumlah penumpang kereta cepat Whoosh, yang melayani 2.936.599 penumpang pada semester pertama 2025, naik sekitar 10 persen dibandingkan periode yang sama tahun sebelumnya (KCIC, 2025). Setiap moda transportasi umum memiliki berbagai variabel yang berbeda, dilihat berdasarkan waktu tempuh perjalanan, jadwal keberangkatan, titik penjemputan, hingga harga tiket. Informasi yang rumit ini membuat pengguna harus membuka berbagai aplikasi terpisah hanya untuk membandingkan satu rute perjalanan yang menyebabkan proses memilih moda transportasi memakan waktu.
 	
 	Selama ini, masyarakat cenderung mengandalkan platform penyedia tiket daring atau aplikasi navigasi jalan raya konvensional (Google Maps). Sayangnya, platform-platform tersebut memiliki keterbatasan dalam menyajikan perbandingan antarmoda. Umumnya, platform pemesanan tiket daring hanya berfokus pada transaksi per moda tanpa menyajikan perbandingan antar-alternatif. Di sisi lain, aplikasi navigasi seperti Google Maps, meskipun mampu menampilkan rute transportasi umum, belum mencakup moda yang tidak terintegrasi dalam sistem mereka serta tidak memfasilitasi pemesanan tiket secara langsung. Belum ada platform terintegrasi yang berfungsi sebagai mesin pencari alternatif perjalanan yang mampu menyandingkan berbagai alternatif moda perjalanan. Padahal, perjalanan antarkota sering kali mengharuskan transit atau pengguna berpindah dari satu moda ke moda lainnya untuk melengkapi rute dari titik asal ke titik tujuan. Ketiadaan integrasi data perpindahan moda ini menambah kesulitan pengguna karena harus menghitung estimasi waktu tunggu, jarak perpindahan antarstasiun atau terminal.
-	
+	% nanti dimasukin gambar gmaps
 	Untuk mengatasi permasalahan tersebut, dikembangkan sebuah sistem mesin pencari alternatif perjalanan yang mampu memetakan serta merekomendasikan berbagai rute antarkota secara terintegrasi. Sistem ini dirancang untuk menerima titik asal dan titik tujuan dari pengguna sebagai input, lalu secara otomatis memproses, menghitung, dan menampilkan daftar kombinasi alternatif moda transportasi yang tersedia baik rute langsung atau rute yang memerlukan perpindahan moda transportasi. Mengatasi kelemahan platform pemesanan tunggal, mesin ini berfokus pada integrasi data rute, estimasi durasi serta analisis biaya dari berbagai opsi kombinasi alternatif moda transportasi.
 	
 	Secara teknis, mesin pencari alternatif perjalanan ini mengimplementasikan pemodelan rute perjalanan ke dalam bentuk graf berbobot ({\it weighted graph}), dimana terminal, stasiun, atau titik penjemputan diwakili sebuah node, sedangkan jalur transportasi antartitik diwakili sebuah {\it edge} berbobot (durasi waktu serta biaya). Bobot pada \textit{edge} juga memperhitungkan variabel transit seperti waktu tunggu, jarak antarstasiun atau terminal. Proses mencari rute terpendek atau paling optimal mengandalkan algoritma \textit{pathfinding}.
@@ -18,15 +18,15 @@ Meningkatnya mobilitas masyarakat antarkota memicu tingginya kebutuhan akan moda
 \begin{enumerate}
 	    \item Bagaimana memodelkan data rute, stasiun/terminal, titik transit, jadwal, dan estimasi biaya dari berbagai moda transportasi umum atau pribadi ke dalam bentuk graf berbobot (\textit{weighted graph})?
         \item Bagaimana mengimplementasikan algoritma \textit{pathfinding} pada graf berbobot untuk menghasilkan rekomendasi kombinasi rute perjalanan yang optimal?
-        \item Bagaimana referensi pengguna dalam memilih moda, rute, dan kombinasi transportasi?
+        \item Bagaimana preferensi pengguna dalam memilih moda, rute, dan kombinasi transportasi?
 	\end{enumerate}
 
 \section{Tujuan}
 \label{sec:tujuan}
 \begin{enumerate}
-	    \item Membangun pemodelan data rute, stasiun/terminal, titik transit, jadwal, dan estimasi biayadari berbagai moda transportasi umum atau pribadi ke dalam struktur data graf berbobot (\textit{weighted graph}).
+	    \item Membangun pemodelan data rute, stasiun/terminal, titik transit, jadwal, dan estimasi biaya dari berbagai moda transportasi umum atau pribadi ke dalam struktur data graf berbobot (\textit{weighted graph}).
         \item Mengimplementasikan algoritma \textit{pathfinding} untuk menghitung dan menentukan opsi rute perjalanan paling efisien dari segi durasi dan biaya.
-        \item Memahami referensi pengguna dalam memilih moda, rute, dan kombinasi.
+        \item Memahami preferensi pengguna dalam memilih moda, rute, dan kombinasi.
 	\end{enumerate}
 
 \section{Batasan Masalah}
@@ -65,9 +65,9 @@ Tugas akhir ini akan disusun menjadi beberapa bab sebagai berikut:
     \item \textbf{Bab 3:} Analisis
     \\ Bab ini berisi analisis dari sistem transportasi yang saat ini yang berjalan saat ini dan juga analisis sistem usulan.  
     \item \textbf{Bab 4:} Perancangan
-    \\ Bab ini berisi rancangan dari pembangunan Mesin Pencari Alternatif Perjalanan
+    \\ Bab ini berisi rancangan dari pembangunan mesin pencari alternatif perjalanan
     \item \textbf{Bab 5:} Implementasi dan Pengujian
-    \\ Bab ini berisikan hasil implementasi yang telah dilakukan untuk pembangunan Mesin Pencari Alternatif Perjalanan. Selain itu, bab ini juga berisi pengujian fungsi-fungsi pada software.
+    \\ Bab ini berisikan hasil implementasi yang telah dilakukan untuk pembangunan mesin pencari alternatif perjalanan. Selain itu, bab ini juga berisi pengujian fungsi-fungsi pada software.
     \item \textbf{Bab 6:} Kesimpulan dan Saran
     \\ Bab ini berisi kesimpulan dari hasil pembangunan mesin pecari alternatif perjalanan dan juga saran untuk pengembangan berikutnya.
         

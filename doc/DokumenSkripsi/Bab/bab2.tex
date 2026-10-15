@@ -1,6 +1,26 @@
 %versi 3 (22-07-2020)
 \chapter{Landasan Teori}
 \label{chap:teori}
+Bab ini membahas dasar-dasar teori
+% \section{Perencanaan Perjalanan Multimoda}
+% \label{sec:perjalanan-multimoda}
+% Perencanaan perjalanan antarkota sering kali melibatkan lebih dari satu jenis transportasi untuk menghubungkan titik asal hingga titik tujuan secara door-to-door. Sistem Perencanaan Perjalanan Multimoda (Multimodal Journey Planner) merupakan sistem yang mengintegrasikan berbagai jaringan moda transportasi umum seperti kereta cepat (Whoosh), kereta api konvensional (KAI), bus antarkota, shuttle/travel, hingga kendaraan pribadi ke dalam satu platform pencarian yang terpadu.
+
+% Dalam perjalanan multimoda, variabel yang diperhitungkan tidak hanya terbatas pada waktu tempuh di atas kendaraan, melainkan mencakup kompleksitas biaya total tiket, jadwal keberangkatan, serta variabel transit. Transit memerlukan perhitungan penalti transit (transfer penalty), yaitu waktu tunggu keberangkatan selanjutnya (dwell time) dan estimasi waktu perpindahan fisik antarstasiun atau terminal. Penggabungan variabel-variabel ini memungkinkan sistem untuk menyajikan alternatif rute yang objektif, baik untuk rute langsung (direct route) maupun rute kombinasi transit.
+
+\section{Graf}
+\label{sec:graf} 
+Graf merupakan struktur matematis yang terdiri dari dua kelompok elemen utama, yaitu himpunan simpul (vertex) dan himpunan sisi (edge) \cite{Diestel:17:graphtheory}. Sisi berfungsi untuk menghubungkan dua simpul tertentu di dalam graf. Jika terdapat sisi yang menghubungkan simpul A dan simpul B, maka kedua simpul tersebut dinyatakan saling bertetangga (adjacent), dan sisi yang menghubungkannya disebut bersambungan (incident) dengan kedua simpul ujung tersebut.
+
+Setiap simpul pada graf memiliki derajat yang merepresentasikan total sisi yang terhubung padanya. Graf dikategorikan sebagai graf terhubung apabila setiap pasangan simpul di dalamnya dapat dihubungkan melalui suatu jalur, yaitu rangkaian simpul berurutan yang saling terhubung oleh sisi. Selain itu, teori graf mencakup beberapa struktur khusus, seperti pohon (connected acyclic graph), graf bipartit yang membagi himpunan simpul menjadi dua kelompok terpisah tanpa sisi di dalam kelompok yang sama, serta subgraf yang merupakan bagian dari graf utama dengan tetap mempertahankan sifat strukturalnya.
+
+\section{Graf Berarah}
+\label{sec:graf} 
+Pada graf biasa, sisi tidak memiliki arah. Graf berarah (directed graph atau digraph) adalah \cite{Diestel:17:graphtheory} pasangan himpunan simpul dan himpunan sisi yang disertai dua fungsi, yaitu fungsi simpul awal dan fungsi simpul akhir. Kedua fungsi tersebut menetapkan, untuk setiap sisi, simpul tempat sisi itu berawal dan simpul tempat sisi itu berakhir, sehingga setiap sisi memiliki arah dari simpul awal ke simpul akhir. Dalam literatur \cite{Bondy:08:graphtheory} \cite{Cormen:08:introalgo}, graf berarah sederhana dituliskan sebagai pasangan simpul dan sisi yang berupa pasangan simpul terurut, sehingga sisi dari simpul u ke simpul v berbeda dengan sisi dari v ke u. Pada graf berarah, derajat simpul dibedakan menjadi derajat masuk (in-degree), yaitu banyaknya sisi yang berakhir di simpul tersebut, dan derajat keluar (out-degree), yaitu banyaknya sisi yang berawal dari simpul tersebut. Konsep lintasan juga mengikuti arah sisi, sehingga keterhubungan pada graf berarah dibedakan menjadi terhubung lemah dan terhubung kuat \cite{Bondy:08:graphtheory}.
+
+\section{Graf Berbobot}
+\label{sec:graf}
+Graf berbobot \cite{Cormen:08:introalgo} adalah graf yang setiap sisinya diberi sebuah nilai berupa bilangan rela yang disebut bobot. Bobot dapat merepresesntasikan jarak, biaya, waktu tempuh, atau kapasitas, tergantung pada konteks permasalahan. Bobot suatu lintasan didefinisikan sebagai jumlah bobot seluruh sisi yang dilaluinya. Graf berbobot sering digunakan dalam berbagai aplikasi seperti algoritma pencarian jalur terpendek, optimasi jaringan, serta pemodelan sistem transportasi. Dalam beberapa kasus, graf berbobot dapat bersifat berarah jika bobot hanya berlaku dalam satu arah antara dua simpul, atau tidak berarah jika bobot berlaku dua arah secara simetris antara kedua simpul yang terhubung.
 
 \section{Skripsi}
 \label{sec:skripsi} 
