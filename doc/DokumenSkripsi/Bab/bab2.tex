@@ -1,4 +1,5 @@
 %versi 3 (22-07-2020)
+
 \chapter{Landasan Teori}
 \label{chap:teori}
 Bab ini membahas dasar-dasar teori
@@ -9,26 +10,120 @@ Bab ini membahas dasar-dasar teori
 % Dalam perjalanan multimoda, variabel yang diperhitungkan tidak hanya terbatas pada waktu tempuh di atas kendaraan, melainkan mencakup kompleksitas biaya total tiket, jadwal keberangkatan, serta variabel transit. Transit memerlukan perhitungan penalti transit (transfer penalty), yaitu waktu tunggu keberangkatan selanjutnya (dwell time) dan estimasi waktu perpindahan fisik antarstasiun atau terminal. Penggabungan variabel-variabel ini memungkinkan sistem untuk menyajikan alternatif rute yang objektif, baik untuk rute langsung (direct route) maupun rute kombinasi transit.
 
 \section{Graf}
-\label{sec:graf} 
-Graf merupakan struktur matematis yang terdiri dari dua kelompok elemen utama, yaitu himpunan simpul (vertex) dan himpunan sisi (edge) \cite{Diestel:17:graphtheory}. Sisi berfungsi untuk menghubungkan dua simpul tertentu di dalam graf. Jika terdapat sisi yang menghubungkan simpul A dan simpul B, maka kedua simpul tersebut dinyatakan saling bertetangga (adjacent), dan sisi yang menghubungkannya disebut bersambungan (incident) dengan kedua simpul ujung tersebut.
-
-Setiap simpul pada graf memiliki derajat yang merepresentasikan total sisi yang terhubung padanya. Graf dikategorikan sebagai graf terhubung apabila setiap pasangan simpul di dalamnya dapat dihubungkan melalui suatu jalur, yaitu rangkaian simpul berurutan yang saling terhubung oleh sisi. Selain itu, teori graf mencakup beberapa struktur khusus, seperti pohon (connected acyclic graph), graf bipartit yang membagi himpunan simpul menjadi dua kelompok terpisah tanpa sisi di dalam kelompok yang sama, serta subgraf yang merupakan bagian dari graf utama dengan tetap mempertahankan sifat strukturalnya.
-
-\section{Graf Berarah}
-\label{sec:graf} 
-Pada graf biasa, sisi tidak memiliki arah. Graf berarah (directed graph atau digraph) adalah \cite{Diestel:17:graphtheory} pasangan himpunan simpul dan himpunan sisi yang disertai dua fungsi, yaitu fungsi simpul awal dan fungsi simpul akhir. Kedua fungsi tersebut menetapkan, untuk setiap sisi, simpul tempat sisi itu berawal dan simpul tempat sisi itu berakhir, sehingga setiap sisi memiliki arah dari simpul awal ke simpul akhir. Dalam literatur \cite{Bondy:08:graphtheory} \cite{Cormen:08:introalgo}, graf berarah sederhana dituliskan sebagai pasangan simpul dan sisi yang berupa pasangan simpul terurut, sehingga sisi dari simpul u ke simpul v berbeda dengan sisi dari v ke u. Pada graf berarah, derajat simpul dibedakan menjadi derajat masuk (in-degree), yaitu banyaknya sisi yang berakhir di simpul tersebut, dan derajat keluar (out-degree), yaitu banyaknya sisi yang berawal dari simpul tersebut. Konsep lintasan juga mengikuti arah sisi, sehingga keterhubungan pada graf berarah dibedakan menjadi terhubung lemah dan terhubung kuat \cite{Bondy:08:graphtheory}.
-
-\section{Graf Berbobot}
 \label{sec:graf}
-Graf berbobot \cite{Cormen:08:introalgo} adalah graf yang setiap sisinya diberi sebuah nilai berupa bilangan rela yang disebut bobot. Bobot dapat merepresesntasikan jarak, biaya, waktu tempuh, atau kapasitas, tergantung pada konteks permasalahan. Bobot suatu lintasan didefinisikan sebagai jumlah bobot seluruh sisi yang dilaluinya. Graf berbobot sering digunakan dalam berbagai aplikasi seperti algoritma pencarian jalur terpendek, optimasi jaringan, serta pemodelan sistem transportasi. Dalam beberapa kasus, graf berbobot dapat bersifat berarah jika bobot hanya berlaku dalam satu arah antara dua simpul, atau tidak berarah jika bobot berlaku dua arah secara simetris antara kedua simpul yang terhubung.
+Graf adalah struktur matematika yang terdiri dari dua bagian utama, yaitu kumpulan titik yang disebut simpul (\textit{vertex}) dan kumpulan garis penghubung yang disebut sisi (\textit{edge}) \cite{Diestel:17:graphtheory}. Jika kumpulan simpul dinamai $V$ dan kumpulan sisi dinamai $E$, maka graf ditulis sebagai $G = (V, E)$. Simpul dan sisi merupakan dua hal yang berbeda, dan setiap sisi selalu menghubungkan tepat dua simpul. Jika sebuah sisi menghubungkan simpul $x$ dan $y$, maka kedua simpul tersebut dikatakan bertetangga (\textit{adjacent}), sedangkan sisi tersebut dikatakan bersambungan (\textit{incident}) dengan kedua simpul ujungnya.
 
-\section{Skripsi}
-\label{sec:skripsi} 
- 
-Rencananya akan diisi dengan penjelasan umum mengenai buku skripsi.
+Setiap simpul memiliki derajat, yaitu banyaknya sisi yang terhubung dengannya, ditulis $d(v)$ atau $\deg(v)$. Sebuah graf disebut terhubung jika dari satu simpul mana pun kita bisa mencapai simpul lainnya dengan menelusuri sisi-sisi yang ada. Rangkaian simpul yang dilalui dalam penelusuran tersebut disebut jalur (\textit{path}).
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Gambar/gambar_graf/GrafBiasa.png}
+    \caption{Graf}
+    \label{fig:grafbiasa}
+\end{figure}
 
-\dtext{11-12} 
+Selain itu, ada beberapa jenis graf khusus. Pohon (\textit{tree}) adalah graf terhubung yang tidak memiliki siklus, yaitu tidak ada lintasan yang membawa kita kembali ke titik awal tanpa mengulang jalur. Graf bipartit adalah graf yang simpulnya dapat dibagi menjadi dua kelompok terpisah, misalnya $A$ dan $B$, sehingga setiap sisi selalu menghubungkan satu simpul dari $A$ dengan satu simpul dari $B$, dan tidak ada sisi yang menghubungkan dua simpul dalam kelompok yang sama. Terakhir, subgraf adalah graf yang dibentuk dari sebagian simpul dan sisi milik graf yang lebih besar, tanpa mengubah hubungan di antaranya. Jika $G'$ adalah subgraf dari $G$, hal ini ditulis $G' \subseteq G$.
 
+\subsection{Graf Berarah}
+\label{sec:graf-berarah} 
+Pada graf biasa, sisi tidak memiliki arah. Graf berarah (\textit{directed graph} atau \textit{digraph}) adalah \cite{Diestel:17:graphtheory} pasangan himpunan simpul $V$ dan himpunan sisi $E$ yang disertai dua fungsi, yaitu fungsi simpul awal dan fungsi simpul akhir. Kedua fungsi tersebut menetapkan, untuk setiap sisi, simpul tempat sisi itu berawal dan simpul tempat sisi itu berakhir, sehingga setiap sisi memiliki arah dari simpul awal ke simpul akhir. Dalam literatur \cite{Bondy:08:graphtheory} \cite{Cormen:08:introalgo}, graf berarah sederhana dituliskan sebagai pasangan $G = (V, E)$ dengan sisi berupa pasangan simpul terurut $(u, v)$, sehingga sisi dari simpul $u$ ke simpul $v$ berbeda dengan sisi dari $v$ ke $u$. Pada graf berarah, derajat simpul dibedakan menjadi derajat masuk (\textit{in-degree}) $d^{-}(v)$, yaitu banyaknya sisi yang berakhir di simpul $v$, dan derajat keluar (\textit{out-degree}) $d^{+}(v)$, yaitu banyaknya sisi yang berawal dari simpul $v$. Konsep lintasan juga mengikuti arah sisi, sehingga keterhubungan pada graf berarah dibedakan menjadi terhubung lemah dan terhubung kuat \cite{Bondy:08:graphtheory}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Gambar/gambar_graf/GrafBerarah.png}
+    \caption{Graf Berarah}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Graf Berbobot}
+\label{sec:graf-berbobot}
+Graf berbobot \cite{Cormen:08:introalgo} adalah graf $G = (V, E)$ yang setiap sisinya diberi sebuah nilai berupa bilangan real yang disebut bobot, melalui fungsi bobot $w: E \to \mathbb{R}$, sehingga bobot sisi $(u, v)$ dituliskan sebagai $w(u, v)$. Bobot dapat merepresentasikan jarak, biaya, waktu tempuh, atau kapasitas, tergantung pada konteks permasalahan. Bobot suatu lintasan $P = v_0 v_1 \dots v_k$ didefinisikan sebagai jumlah bobot seluruh sisi yang dilaluinya, yaitu $w(P) = \sum_{i=1}^{k} w(v_{i-1}, v_i)$. Graf berbobot sering digunakan dalam berbagai aplikasi seperti algoritma pencarian jalur terpendek, optimasi jaringan, serta pemodelan sistem transportasi. Dalam beberapa kasus, graf berbobot dapat bersifat berarah jika bobot hanya berlaku dalam satu arah antara dua simpul, atau tidak berarah jika bobot berlaku dua arah secara simetris antara kedua simpul yang terhubung, yaitu $w(u, v) = w(v, u)$.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Gambar/gambar_graf/GrafBerbobot.png}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+\section{Lintasan Terpendek}
+\label{sec:shortestpath}
+
+Masalah lintasan terpendek (\textit{shortest path problem}) adalah masalah mencari lintasan dengan bobot total paling kecil di antara dua simpul pada graf berbobot \cite{Cormen:08:introalgo}. Masalah ini dapat dimodelkan pada graf berarah maupun tidak berarah, dan bobot sisi dapat berupa jarak, biaya, atau waktu tempuh. Landasan yang digunakan adalah konsep graf, graf berarah, dan graf berbobot pada subbab sebelumnya \cite{Diestel:17:graphtheory} \cite{Bondy:08:graphtheory}.
+
+\subsection{Definisi Lintasan Terpendek}
+
+Misalkan $G = (V, E)$ adalah graf berbobot dengan fungsi bobot $w$. Bobot lintasan $P$ dinotasikan $w(P)$. Lintasan terpendek dari simpul $s$ ke simpul $t$ adalah lintasan dari $s$ ke $t$ yang bobotnya paling kecil. Bobot tersebut disebut jarak terpendek $\delta(s, t)$, yaitu
+\begin{equation}
+\delta(s, t) = \min \{ w(P) : P \mbox{ adalah lintasan dari } s \mbox{ ke } t \}.
+\end{equation}
+Jika tidak ada lintasan dari $s$ ke $t$, maka $\delta(s, t) = \infty$ \cite{Cormen:08:introalgo}. Perlu diperhatikan bahwa ``terpendek'' berarti bobot total terkecil, bukan jumlah sisi paling sedikit, kecuali jika seluruh sisi berbobot sama.
+\subsection{Ragam Masalah Lintasan Terpendek}
+
+Masalah lintasan terpendek umumnya dibedakan menjadi empat jenis berikut.
+\begin{enumerate}
+    \item \textit{Single-pair}: mencari lintasan terpendek dari satu simpul asal ke satu simpul tujuan.
+    \item \textit{Single-source}: mencari lintasan terpendek dari satu simpul asal ke semua simpul lain.
+    \item \textit{Single-destination}: mencari lintasan terpendek dari semua simpul ke satu simpul tujuan.
+    \item \textit{All-pairs}: mencari lintasan terpendek antara setiap pasangan simpul.
+\end{enumerate}
+
+\subsection{Sifat-Sifat Dasar}
+
+Beberapa sifat dasar yang menjadi landasan algoritma lintasan terpendek adalah sebagai berikut \cite{Cormen:08:introalgo}.
+\begin{enumerate}
+    \item Setiap bagian dari lintasan terpendek juga merupakan lintasan terpendek antara simpul-simpul ujung bagian tersebut. Sifat ini memungkinkan masalah diselesaikan secara bertahap.
+    \item Bobot sisi dapat bernilai negatif. Jika terdapat siklus dengan total bobot negatif yang dapat dicapai dari simpul asal, maka lintasan terpendek tidak terdefinisi karena bobot dapat terus diturunkan dengan mengulang siklus tersebut.
+    \item Relaksasi (\textit{relaxation}). Relaksasi sisi $(u, v)$ adalah proses memeriksa apakah jarak ke $v$ dapat diperpendek dengan melewati $u$. Jika $d[u] + w(u, v) < d[v]$, maka $d[v]$ diperbarui menjadi $d[u] + w(u, v)$. Di sini $d[v]$ menyimpan perkiraan jarak terpendek dari simpul asal ke $v$. Hampir semua algoritma lintasan terpendek bekerja dengan melakukan relaksasi secara berulang.
+\end{enumerate}
+
+\subsection{Algoritma Lintasan Terpendek}
+
+\subsubsection{Breadth-First Search (BFS)}
+
+BFS digunakan pada graf tak berbobot, atau graf yang semua sisinya berbobot sama. Algoritma ini menjelajahi graf per lapisan, mulai dari simpul asal, kemudian semua simpul tetangganya, dan seterusnya. Simpul yang pertama kali dikunjungi pasti dicapai melalui jumlah sisi paling sedikit. Kompleksitas waktunya adalah $O(|V| + |E|)$ \cite{Cormen:08:introalgo}.
+
+\subsubsection{Algoritma Dijkstra}
+
+Algoritma Dijkstra \cite{Dijkstra:59:note} menyelesaikan masalah \textit{single-source} pada graf dengan bobot sisi tidak negatif. Algoritma ini bersifat \textit{greedy}, yaitu selalu memilih simpul dengan perkiraan jarak terkecil yang belum diproses. Langkah-langkahnya adalah sebagai berikut.
+\begin{enumerate}
+    \item Tetapkan $d[s] = 0$ untuk simpul asal $s$ dan $d[v] = \infty$ untuk simpul lainnya.
+    \item Pilih simpul $u$ yang belum diproses dengan nilai $d[u]$ terkecil, lalu tandai $u$ sebagai telah diproses.
+    \item Lakukan relaksasi terhadap setiap sisi $(u, v)$ yang keluar dari $u$.
+    \item Ulangi langkah 2 dan 3 sampai semua simpul diproses atau simpul tujuan tercapai.
+\end{enumerate}
+Dengan antrean prioritas berbasis \textit{binary heap}, kompleksitas waktunya adalah $O((|V| + |E|) \log |V|)$ \cite{Cormen:08:introalgo}. Algoritma ini tidak menjamin hasil benar jika terdapat sisi berbobot negatif.
+
+\subsubsection{Algoritma Bellman-Ford}
+
+Algoritma Bellman-Ford \cite{Bellman:58:routing} juga menyelesaikan masalah \textit{single-source}, tetapi dapat menangani bobot sisi negatif. Algoritma ini melakukan relaksasi terhadap seluruh sisi sebanyak $|V| - 1$ kali. Satu putaran tambahan digunakan untuk mendeteksi siklus negatif: jika masih ada sisi yang dapat direlaksasi, berarti terdapat siklus negatif yang dapat dicapai dari simpul asal. Kompleksitas waktunya adalah $O(|V| \cdot |E|)$, sehingga lebih lambat daripada Dijkstra \cite{Cormen:08:introalgo}.
+
+\subsubsection{Algoritma Floyd-Warshall}
+
+Algoritma Floyd-Warshall \cite{Floyd:62:algorithm} menyelesaikan masalah \textit{all-pairs} dengan pendekatan pemrograman dinamis. Algoritma ini secara bertahap memeriksa apakah jarak antara dua simpul $i$ dan $j$ dapat diperpendek dengan melewati simpul perantara $k$, yaitu
+\begin{equation}
+d[i][j] = \min \big( d[i][j],\; d[i][k] + d[k][j] \big).
+\end{equation}
+Algoritma ini dapat menangani bobot negatif selama tidak ada siklus negatif, dengan kompleksitas waktu $O(|V|^3)$ \cite{Cormen:08:introalgo}.
+
+\subsubsection{Algoritma A*}
+
+Algoritma A* \cite{Hart:68:astar} merupakan pengembangan Dijkstra yang menggunakan fungsi heuristik $h(v)$, yaitu perkiraan jarak dari simpul $v$ ke simpul tujuan. Simpul yang dipilih adalah simpul dengan nilai $f(v) = d[v] + h(v)$ terkecil, sehingga pencarian lebih terarah ke tujuan. A* sesuai untuk masalah \textit{single-pair}, misalnya pencarian rute pada peta. Jika heuristik tidak pernah melebihi jarak sebenarnya (\textit{admissible}), maka hasil yang diperoleh adalah lintasan terpendek.
+
+% \subsection{Perbandingan Algoritma}
+
+% \begin{table}[h]
+% \centering
+% \caption{Perbandingan algoritma lintasan terpendek}
+% \label{tab:perbandingan-sp}
+% \begin{tabular}{|l|l|c|c|}
+% \hline
+% \textbf{Algoritma} & \textbf{Jenis Masalah} & \textbf{Bobot Negatif} & \textbf{Kompleksitas} \\
+% \hline
+% BFS & \textit{Single-source} (tak berbobot) & -- & $O(|V| + |E|)$ \\
+% Dijkstra & \textit{Single-source} & Tidak & $O((|V| + |E|) \log |V|)$ \\
+% Bellman-Ford & \textit{Single-source} & Ya & $O(|V| \cdot |E|)$ \\
+% Floyd-Warshall & \textit{All-pairs} & Ya & $O(|V|^3)$ \\
+% A* & \textit{Single-pair} & Tidak & Bergantung heuristik \\
+% \hline
+% \end{tabular}
+% \end{table}
 \section{\LaTeX}
 \label{sec:latex}
 
