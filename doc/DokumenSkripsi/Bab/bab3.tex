@@ -1,0 +1,46 @@
+\chapter{Analisis}
+\label{chap:Analisis}
+Bab ini membahas analisis sistem kini dan analisis sistem usulan. Analisis sistem kini membahas cara pengguna merencanakan perjalanan antarkota dengan aplikasi navigasi dan aplikasi pemesanan tiket, serta keterbatasannya. Analisis sistem usulan membahas kebutuhan fungsional mesin pencari alternatif perjalanan yang dikembangkan.
+
+\section{Analisis Sistem Kini}
+\label{sec:sistem-kini}
+Analisis dilakukan terhadap dua jenis aplikasi yang umum dipakai untuk merencanakan perjalanan antarkota, yaitu aplikasi navigasi dan aplikasi pemesanan tiket. Google Maps dipilih sebagai contoh aplikasi navigasi, dan Traveloka sebagai contoh aplikasi pemesanan tiket. Analisis difokuskan pada kemampuan keduanya dalam membantu pengguna membandingkan kombinasi beberapa moda transportasi dalam satu perjalanan.
+
+\subsection{Google Maps}
+\label{sec:google-maps}
+Google Maps adalah aplikasi navigasi yang dapat menampilkan rute perjalanan dari titik asal ke titik tujuan. Pada pencarian rute dengan transportasi umum, Google Maps hanya menampilkan moda yang datanya telah terintegrasi dalam sistemnya, seperti angkot dan kereta. Rute yang menggabungkan moda lain, misalnya shuttle, bus antarkota, dan penerbangan, tidak ditampilkan sebagai satu rangkaian rute. Akibatnya, pengguna tetap harus mencari moda-moda tersebut secara terpisah pada aplikasi lain. Kelebihan Google Maps yaitu kuat dalam menampilkan rute dan perpindahan (transit), tetapi cakupannya terbatas pada moda tertentu.
+
+\subsection{Aplikasi Pemesanan Tiket}
+\label{sec:pemesanan-tiket}
+Traveloka adalah contoh aplikasi pemesanan tiket yang sering dipakai untuk merencanakan perjalanan antarkota. Pencarian dan pemesanan pada aplikasi ini dilakukan untuk satu layanan dari titik asal ke titik tujuan (\textit{door to door}), misalnya satu penerbangan, satu tiket kereta, atau satu tiket bus. Aplikasi ini tidak menyusun rute yang terdiri dari beberapa tahap dengan perpindahan moda. Contohnya adalah shuttle dari Bandung ke bandara di Jakarta yang disambung dengan penerbangan ke Denpasar. Pengguna harus menentukan sendiri titik transit, mencocokkan jadwal antarlayanan, serta menghitung waktu tunggu dan total biayanya. Dengan demikian, aplikasi pemesanan tiket lengkap dalam jenis layanan, tetapi hanya untuk satu layanan langsung.
+
+\section{Analisis Sistem Usulan}
+\label{sec:sistem-usulan}
+Sistem yang diusulkan adalah mesin pencari alternatif perjalanan yang menyandingkan berbagai kombinasi moda transportasi dari satu titik asal ke satu titik tujuan. Jaringan perjalanan dimodelkan sebagai graf berarah. Setiap lokasi menjadi simpul dan setiap layanan menjadi sisi yang menyimpan jadwal dan harga. Sistem menelusuri kombinasi rute dengan algoritma \textit{Depth-First Search} (DFS). Pada setiap tahap, sistem memeriksa kelayakan waktu, yaitu keberangkatan tahap berikutnya harus terjadi setelah kedatangan tahap sebelumnya ditambah waktu transit minimum 15 menit. Rute yang mirip kemudian dipangkas agar yang tersisa hanya alternatif yang relevan. Sesuai batasan masalah, sistem hanya berfungsi sebagai mesin pencari dan penyedia rekomendasi rute, tanpa memfasilitasi pembayaran dan reservasi.
+
+\subsection{Kebutuhan Fungsional}
+\label{sec:kebutuhan-fungsional}
+Kebutuhan fungsional sistem usulan dirangkum pada Tabel~\ref{tab:kebutuhan-fungsional}.
+
+\begin{table}[ht]
+    \centering
+    \caption{Kebutuhan fungsional sistem usulan}
+    \label{tab:kebutuhan-fungsional}
+    \begin{tabular}{|c|p{4cm}|p{7.5cm}|}
+        \hline
+        \textbf{Kode} & \textbf{Kebutuhan} & \textbf{Deskripsi} \\
+        \hline
+        F-01 & Memasukkan titik awal dan titik akhir & Pengguna dapat memasukkan lokasi asal dan lokasi tujuan perjalanan. \\
+        \hline
+        F-02 & Memilih tanggal perjalanan & Pengguna dapat memilih tanggal perjalanan. Sistem hanya mempertimbangkan layanan yang berangkat pada tanggal tersebut, termasuk perjalanan yang tiba pada hari berikutnya. \\
+        \hline
+        F-03 & Melihat berbagai opsi kombinasi moda transportasi & Pengguna dapat melihat daftar opsi, baik rute langsung maupun rute transit. Setiap opsi memuat moda dan penyedia tiap tahap, jadwal berangkat dan tiba beserta zona waktunya, harga, total biaya, total durasi, dan jumlah transit. \\
+        \hline
+        F-04 & Memilih opsi kombinasi moda transportasi & Pengguna dapat memilih salah satu opsi yang tersedia untuk melihat rincian setiap tahap perjalanan. \\
+        \hline
+        F-05 & Melihat peta berdasarkan opsi yang dipilih & Pengguna dapat melihat peta yang menampilkan titik-titik dan jalur perjalanan dari opsi yang dipilih. \\
+        \hline
+        F-06 & Mengurutkan opsi & Pengguna dapat mengurutkan daftar opsi berdasarkan harga atau waktu tempuh. \\
+        \hline
+    \end{tabular}
+\end{table}
